@@ -1,11 +1,147 @@
-<h1>Hey, Avigal ❤️</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<p>
-    This is actually what I've been working on tadi, so yeahh,
-    I don't know how to say this perfectly,
-    And I'm sorry if this wasn't much but I hope you like it...
-    SO...
-     
-</p>
+<title>A Little Confession 💗</title>
 
-<h2>Would you like to be more than friends? 💗</h2>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ffd6e7, #fff0f5, #ffc8dd);
+    color: #87415e;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 25px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(190, 90, 130, 0.2);
+}
+
+.flowers {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #d94f82;
+    font-size: 30px;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+h2 {
+    font-size: 21px;
+    color: #c34d78;
+    line-height: 1.5;
+}
+
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    border-radius: 25px;
+    padding: 14px 30px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#yes {
+    background: #e86b99;
+    color: white;
+}
+
+#no {
+    background: #eeeeee;
+    color: #555;
+}
+
+#answer {
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.5;
+    color: #d94f82;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #bd7894;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="flowers">🌷 🌸 🌷</div>
+
+    <h1>Hey, Avigal 💗</h1>
+
+    <p class="message">
+        This is actually what I've been working on tadi,
+        so yeahh, I don't know how to say this perfectly,
+        And I'm sorry if this wasn't much but I hope you
+        like it... SO...
+    </p>
+
+    <h2>Would you like to be more than friends? 💗</h2>
+
+    <div class="buttons">
+        <button id="yes" onclick="sayYes()">YES 💗</button>
+        <button id="no" onclick="sayNo()">NO</button>
+    </div>
+
+    <p id="answer"></p>
+
+    <div class="footer">Made with love 💗</div>
+
+</div>
+
+<script>
+function sayYes() {
+    document.getElementById("answer").innerHTML =
+    "Thank God!! 💗";
+}
+
+function sayNo() {
+    document.getElementById("answer").innerHTML =
+    "That's okay. Thank you for being honest. I'll respect your answer. 💗";
+}
+</script>
+
+</body>
+</html>
