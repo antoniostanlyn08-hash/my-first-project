@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>A Little Something for Avigal 💗</title>
 
 <style>
@@ -50,7 +51,7 @@ body {
     width: 100%;
     max-width: 470px;
     padding: 38px 25px;
-    background: rgba(255,255,255,.88);
+    background: rgba(255,255,255,.9);
     border: 2px solid white;
     border-radius: 30px;
     box-shadow: 0 12px 40px #d987aa55;
@@ -63,8 +64,12 @@ body {
 }
 
 @keyframes sway {
-    0%, 100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
 }
 
 h1 {
@@ -98,6 +103,11 @@ button {
 
 button:hover {
     transform: scale(1.06);
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: wait;
 }
 
 .primary {
@@ -135,7 +145,9 @@ button:hover {
         transform: translateY(-30px) rotate(0deg);
         opacity: 0;
     }
-    15% { opacity: .8; }
+    15% {
+        opacity: .8;
+    }
     100% {
         transform: translateY(110vh) rotate(360deg);
         opacity: 0;
@@ -150,7 +162,15 @@ button:hover {
 }
 
 @keyframes float {
-    50% { transform: translateY(-25px); }
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+#status {
+    min-height: 25px;
+    font-size: 14px;
+    color: #bd3d70;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -183,7 +203,9 @@ button:hover {
             OPEN ME 💌
         </button>
 
-        <div class="footer">A little something for you 💗</div>
+        <div class="footer">
+            A little something for you 💗
+        </div>
 
     </div>
 </section>
@@ -208,7 +230,9 @@ button:hover {
             NEXT 💗
         </button>
 
-        <div class="footer">One more thing... 💌</div>
+        <div class="footer">
+            One more thing... 💌
+        </div>
 
     </div>
 </section>
@@ -232,15 +256,23 @@ button:hover {
             Would you like to be more than friends? 💗
         </h2>
 
-        <button class="primary" onclick="showPage(4)">
+        <button id="yesButton"
+                class="primary"
+                onclick="sendAnswer('YES')">
             YES 💗
         </button>
 
-        <button class="secondary" onclick="showPage(5)">
+        <button id="noButton"
+                class="secondary"
+                onclick="sendAnswer('NO')">
             NO
         </button>
 
-        <div class="footer">Whatever your answer, thank you for reading 💗</div>
+        <p id="status" aria-live="polite"></p>
+
+        <div class="footer">
+            Whatever your answer, thank you for reading 💗
+        </div>
 
     </div>
 </section>
@@ -261,7 +293,7 @@ button:hover {
 
         <p class="message">
             AHHH!! 😭💗
-            <br>
+            <br><br>
             You just made me so happy!!
         </p>
 
@@ -269,7 +301,9 @@ button:hover {
             🌸 🌷 💗 🌷 🌸
         </div>
 
-        <div class="footer">This made my day 💗</div>
+        <div class="footer">
+            This made my day 💗
+        </div>
 
     </div>
 </section>
@@ -297,7 +331,9 @@ button:hover {
             🌸 💗 🌸
         </div>
 
-        <div class="footer">Take caree 💗</div>
+        <div class="footer">
+            Take caree 💗
+        </div>
 
     </div>
 </section>
@@ -306,6 +342,7 @@ button:hover {
 <script>
 
 // PAGE NAVIGATION
+
 function showPage(number) {
 
     document.querySelectorAll(".page").forEach(page => {
@@ -319,7 +356,63 @@ function showPage(number) {
 }
 
 
+// SEND ANSWER TO FORMSPREE
+
+async function sendAnswer(answer) {
+
+    const yesButton = document.getElementById("yesButton");
+    const noButton = document.getElementById("noButton");
+    const status = document.getElementById("status");
+
+    yesButton.disabled = true;
+    noButton.disabled = true;
+
+    status.textContent = "Sending your answer... 💗";
+
+    try {
+
+        const response = await fetch(
+            "https://formspree.io/f/xwlbzqwp",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+
+                body: JSON.stringify({
+                    answer: answer,
+                    _subject: "Avigal answered the confession 💗",
+                    message: "Avigal selected: " + answer
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Submission failed");
+        }
+
+        // Only show the ending after successful submission
+        if (answer === "YES") {
+            showPage(4);
+        } else {
+            showPage(5);
+        }
+
+    } catch (error) {
+
+        status.textContent =
+            "Oops! Something went wrong. Please try again. 💗";
+
+        yesButton.disabled = false;
+        noButton.disabled = false;
+    }
+}
+
+
 // FALLING FLOWER PETALS
+
 for (let i = 0; i < 22; i++) {
 
     const petal = document.createElement("div");
@@ -343,6 +436,7 @@ for (let i = 0; i < 22; i++) {
 
 
 // FLOATING PINK HEARTS
+
 for (let i = 0; i < 12; i++) {
 
     const heart = document.createElement("div");
